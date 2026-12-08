@@ -1,0 +1,530 @@
+/* Jimenez Scapez v1.0: night garden. Obsidian and limestone grounds, brass light, glass where it works.
+   Tokens: theme.json presets plus the set below. Design notes: DESIGN.md. */
+
+/* ======================================================================= 0. Tokens */
+:root {
+	--js-ink: #0D0C0B;
+	--js-ink-2: #161513;
+	--js-ink-3: #1E1C19;
+	--js-bone: #F2EEE7;
+	--js-mist: #BDB6AA;
+	--js-slate: #514C45;
+	--js-brass: #D4B266;
+	--js-brass-hi: #E7CF8B;
+	--js-brass-deep: #7E5E22;
+	--js-forest: #1C3328;
+	--js-limestone: #F3EFE8;
+	--js-stone: #E7E1D6;
+	--js-line: rgba(13, 12, 11, 0.12);
+	--js-line-dark: rgba(242, 238, 231, 0.12);
+	--js-brass-grad: linear-gradient(100deg, #A8803A 0%, #E7CF8B 48%, #C99A52 100%);
+	--js-rule-grad: linear-gradient(90deg, transparent, rgba(212, 178, 102, 0.55) 18%, rgba(212, 178, 102, 0.55) 82%, transparent);
+	--js-ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+	--js-ease-enter: cubic-bezier(0.22, 1, 0.36, 1);
+	--js-ease-io: cubic-bezier(0.65, 0, 0.35, 1);
+	--js-radius: 14px;
+	--js-radius-lg: 22px;
+	--js-header-h: 84px;
+	--js-wide: var(--wp--style--global--wide-size, 1280px);
+	--js-shadow: 0 30px 60px -30px rgba(13, 12, 11, 0.45);
+	--js-shadow-dark: 0 40px 90px -40px rgba(0, 0, 0, 0.85);
+}
+@media (max-width: 781px) { :root { --js-header-h: 68px; } }
+
+/* ======================================================================= 1. Base */
+html { scroll-padding-top: calc(var(--js-header-h) + 20px); -webkit-text-size-adjust: 100%; }
+@media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
+body { -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; text-rendering: optimizeLegibility; overflow-x: clip; }
+img { height: auto; }
+p, li { text-wrap: pretty; }
+h1, h2, h3, h4 { text-wrap: balance; }
+h1, h2 { font-variation-settings: normal; }
+.wp-site-blocks > * + * { margin-block-start: 0; }
+::selection { background: var(--js-brass); color: var(--js-ink); }
+:where(a, button, input, select, textarea, summary, [tabindex]):focus-visible { outline: 2px solid var(--js-brass-deep); outline-offset: 3px; border-radius: 4px; }
+:where(.is-dark, .js-site-header, .js-footer, .js-page-head, .js-callbar, .js-project-hero) :where(a, button, input, select, textarea, summary):focus-visible { outline-color: var(--js-brass); }
+html { scrollbar-color: #8E8778 var(--js-limestone); }
+.skip-link.screen-reader-text:focus { background: var(--js-ink) !important; color: var(--js-bone) !important; border-radius: 999px; padding: 0.9rem 1.4rem !important; box-shadow: 0 0 0 2px var(--js-brass); z-index: 100000; }
+:where(.wp-block-post-content) a:where(:not(.wp-element-button):not(.js-card):not(.js-chip)) { text-decoration-thickness: 1px; text-underline-offset: 0.22em; }
+input, select, textarea, button { font: inherit; }
+abbr[title] { text-decoration: none; }
+
+/* Notes for the owner (only shown when logged in) and the theme's old labels. */
+.js-eyebrow { display: none !important; }
+.js-confirm { background: #FFF1B8; color: #3D2E05 !important; outline: 1px dashed #8A6A1E; padding: 0 0.25em; border-radius: 3px; font-size: 0.875em; }
+
+/* ======================================================================= 2. Header (glass bar over the dark top of every page) */
+.js-site-header { position: sticky; top: 0; z-index: 50; margin-bottom: calc(-1 * var(--js-header-h)); }
+.admin-bar .js-site-header { top: var(--wp-admin--admin-bar--height, 32px); }
+/* The glass lives on a pseudo-element: a backdrop-filter on the bar itself would trap the fixed phone menu inside it. */
+.js-header {
+	position: relative; min-height: var(--js-header-h); box-sizing: border-box; display: flex; align-items: center;
+	padding-top: 0 !important; padding-bottom: 0 !important; background: transparent !important;
+}
+.js-header::before {
+	content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+	background: rgba(13, 12, 11, 0.28);
+	-webkit-backdrop-filter: blur(18px) saturate(160%); backdrop-filter: blur(18px) saturate(160%);
+	border-bottom: 1px solid rgba(242, 238, 231, 0.07);
+	transition: background-color 240ms var(--js-ease), border-color 240ms var(--js-ease);
+}
+.js-header > .alignwide { width: 100%; }
+body.is-scrolled .js-header::before { background: rgba(13, 12, 11, 0.82); border-bottom-color: rgba(212, 178, 102, 0.16); }
+html.has-modal-open .js-callbar { display: none !important; }
+.js-header .js-logo { flex: none; }
+.js-header .js-logo img { display: block; width: 168px !important; height: auto; }
+.js-header-actions { gap: 1.25rem !important; }
+.js-nav { --wp--style--block-gap: 1.85rem; }
+.js-nav .wp-block-navigation-item__content { position: relative; display: inline-flex; align-items: center; min-height: 44px; padding: 0 !important; color: rgba(242, 238, 231, 0.86) !important; text-decoration: none !important; letter-spacing: 0.01em; transition: color 150ms var(--js-ease); }
+.js-nav .wp-block-navigation-item__content::after { content: ""; position: absolute; left: 0; right: 0; bottom: 8px; height: 1px; background: var(--js-brass); transform: scaleX(0); transform-origin: right; transition: transform 200ms var(--js-ease); }
+.js-nav .wp-block-navigation-item__content[aria-current="page"] { color: var(--js-bone) !important; }
+.js-nav .wp-block-navigation-item__content[aria-current="page"]::after { transform: scaleX(1); height: 2px; }
+@media (hover: hover) and (pointer: fine) {
+	.js-nav .wp-block-navigation-item__content:hover { color: var(--js-bone) !important; }
+	.js-nav .wp-block-navigation-item__content:hover::after { transform: scaleX(1); transform-origin: left; }
+}
+.js-nav .js-nav-cta { display: none; }
+
+/* Phone menu: full-screen, glass over the page. */
+.js-nav .wp-block-navigation__responsive-container-open, .js-nav .wp-block-navigation__responsive-container-close { width: 44px; height: 44px; align-items: center; justify-content: center; color: var(--js-bone); border-radius: 50%; }
+/* Five links and two buttons need room: tablets get the full-screen menu too. */
+@media (min-width: 600px) and (max-width: 1080px) {
+	.js-nav .wp-block-navigation__responsive-container-open:not(.always-shown) { display: flex !important; }
+	.js-nav .wp-block-navigation__responsive-container:not(.hidden-by-default):not(.is-menu-open) { display: none !important; }
+	.js-nav .wp-block-navigation__responsive-container.is-menu-open { display: flex !important; position: fixed; inset: 0; z-index: 100000; flex-direction: column; overflow: auto; }
+	.js-nav .wp-block-navigation__responsive-container.is-menu-open .wp-block-navigation__responsive-container-content { display: flex; flex-direction: column; align-items: stretch; width: 100%; padding-top: 0; }
+	.js-nav .wp-block-navigation__responsive-container.is-menu-open .wp-block-navigation__container { display: flex; flex-direction: column; }
+	.js-nav .wp-block-navigation__responsive-container.is-menu-open .wp-block-navigation__responsive-container-close { display: flex !important; }
+}
+.js-nav .wp-block-navigation__responsive-container-open { background: rgba(242, 238, 231, 0.08); border: 1px solid rgba(242, 238, 231, 0.16); }
+.js-nav .wp-block-navigation__responsive-container.is-menu-open {
+	padding: calc(var(--js-header-h) + 1rem) max(1.5rem, env(safe-area-inset-right)) 2rem max(1.5rem, env(safe-area-inset-left)) !important;
+	background: radial-gradient(90% 60% at 100% 0%, rgba(212, 178, 102, 0.2), transparent 60%), radial-gradient(80% 60% at 0% 100%, rgba(28, 51, 40, 0.75), transparent 70%), rgba(13, 12, 11, 0.96) !important;
+	-webkit-backdrop-filter: blur(20px); backdrop-filter: blur(20px);
+}
+.js-nav .wp-block-navigation__responsive-container.is-menu-open .wp-block-navigation__responsive-close { max-width: none; }
+.js-nav .wp-block-navigation__responsive-container.is-menu-open .wp-block-navigation__responsive-container-close { position: fixed; top: calc((var(--js-header-h) - 44px) / 2); right: max(1.25rem, env(safe-area-inset-right)); background: rgba(242, 238, 231, 0.08); border: 1px solid rgba(242, 238, 231, 0.16); }
+.admin-bar .js-nav .wp-block-navigation__responsive-container.is-menu-open .wp-block-navigation__responsive-container-close { top: calc(46px + (var(--js-header-h) - 44px) / 2); }
+.js-nav .wp-block-navigation__responsive-container.is-menu-open .wp-block-navigation__container { gap: 0.25rem !important; align-items: stretch !important; width: 100%; }
+.js-nav .wp-block-navigation__responsive-container.is-menu-open .wp-block-navigation-item { width: 100%; border-bottom: 1px solid var(--js-line-dark); }
+.js-nav .wp-block-navigation__responsive-container.is-menu-open .wp-block-navigation-item__content { font-family: var(--wp--preset--font-family--jost); font-weight: 350; font-size: clamp(1.875rem, 8vw, 2.5rem); letter-spacing: -0.02em; min-height: 64px; width: 100%; color: var(--js-bone) !important; }
+.js-nav .wp-block-navigation__responsive-container.is-menu-open .wp-block-navigation-item__content::after { display: none; }
+.js-nav .wp-block-navigation__responsive-container.is-menu-open .js-nav-cta { display: block; border: 0; margin-top: 1.5rem; }
+.js-nav .wp-block-navigation__responsive-container.is-menu-open .js-nav-cta .wp-block-navigation-item__content { justify-content: center; min-height: 56px; border-radius: 999px; background: var(--js-brass-grad); color: var(--js-ink) !important; font-family: var(--wp--preset--font-family--inter); font-weight: 600; font-size: 1.0625rem; letter-spacing: 0; }
+@media (prefers-reduced-motion: no-preference) {
+	.js-nav .wp-block-navigation__responsive-container.is-menu-open { animation: js-menu-in 220ms var(--js-ease) both; }
+	.js-nav .wp-block-navigation__responsive-container.is-menu-open .wp-block-navigation-item { animation: js-rise-sm 420ms var(--js-ease-enter) both; }
+	.js-nav .wp-block-navigation__responsive-container.is-menu-open .wp-block-navigation-item:nth-child(2) { animation-delay: 40ms; }
+	.js-nav .wp-block-navigation__responsive-container.is-menu-open .wp-block-navigation-item:nth-child(3) { animation-delay: 80ms; }
+	.js-nav .wp-block-navigation__responsive-container.is-menu-open .wp-block-navigation-item:nth-child(4) { animation-delay: 110ms; }
+	.js-nav .wp-block-navigation__responsive-container.is-menu-open .wp-block-navigation-item:nth-child(5) { animation-delay: 140ms; }
+	.js-nav .wp-block-navigation__responsive-container.is-menu-open .wp-block-navigation-item:nth-child(n+6) { animation-delay: 170ms; }
+}
+@keyframes js-menu-in { from { opacity: 0; } }
+@keyframes js-rise-sm { from { opacity: 0; transform: translateY(10px); } }
+
+.js-header-call .wp-block-button__link, .js-header-quote .wp-block-button__link { min-height: 44px !important; padding: 0.6rem 1.15rem !important; font-size: 0.9375rem !important; }
+.js-header-buttons { gap: 0.6rem !important; flex-wrap: nowrap !important; }
+@media (max-width: 1280px) { .js-header-call { display: none !important; } }
+@media (max-width: 781px) {
+	.js-header-quote { display: none !important; }
+	.js-header .js-logo img { width: 132px !important; }
+}
+
+/* ======================================================================= 3. Buttons */
+.wp-block-button__link, .wp-element-button {
+	position: relative; isolation: isolate; display: inline-flex; align-items: center; justify-content: center; gap: 0.55rem;
+	min-height: 52px; border-radius: 999px !important; text-decoration: none !important; cursor: pointer;
+	transition: transform 120ms var(--js-ease), box-shadow 150ms var(--js-ease), background-color 150ms var(--js-ease), color 150ms var(--js-ease), border-color 150ms var(--js-ease), filter 150ms var(--js-ease);
+}
+.wp-block-button:not(.is-style-outline) > .wp-block-button__link {
+	background: var(--js-brass-grad) !important; background-size: 140% 100% !important; background-position: 0% 0 !important;
+	color: var(--js-ink) !important; border-color: transparent !important;
+	box-shadow: 0 10px 26px -12px rgba(201, 154, 82, 0.75), inset 0 1px 0 rgba(255, 255, 255, 0.35);
+	transition: transform 120ms var(--js-ease), box-shadow 150ms var(--js-ease), background-position 600ms var(--js-ease);
+}
+.wp-block-button.is-style-outline > .wp-block-button__link { background: rgba(13, 12, 11, 0.03) !important; color: var(--js-ink) !important; border: 1px solid rgba(13, 12, 11, 0.3) !important; -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); }
+:where(.is-dark, .js-header, .js-page-head, .js-project-hero, .js-footer) .wp-block-button.is-style-outline > .wp-block-button__link { background: rgba(242, 238, 231, 0.06) !important; color: var(--js-bone) !important; border-color: rgba(242, 238, 231, 0.28) !important; }
+.wp-block-button__link:active { transform: translateY(1px) scale(0.985); transition-duration: 90ms; }
+@media (hover: hover) and (pointer: fine) {
+	.wp-block-button__link:hover { transform: translateY(-1px); }
+	.wp-block-button__link:active { transform: translateY(1px) scale(0.985); }
+	.wp-block-button:not(.is-style-outline) > .wp-block-button__link:hover { background-position: 100% 0 !important; box-shadow: 0 16px 32px -14px rgba(201, 154, 82, 0.85), inset 0 1px 0 rgba(255, 255, 255, 0.35); }
+	.wp-block-button.is-style-outline > .wp-block-button__link:hover { background: var(--js-ink) !important; color: var(--js-bone) !important; border-color: var(--js-ink) !important; }
+	:where(.is-dark, .js-header, .js-page-head, .js-project-hero, .js-footer) .wp-block-button.is-style-outline > .wp-block-button__link:hover { background: rgba(242, 238, 231, 0.16) !important; border-color: rgba(242, 238, 231, 0.55) !important; color: var(--js-bone) !important; }
+}
+.js-call .wp-block-button__link::before { content: ""; width: 16px; height: 16px; flex: none; background: currentColor; -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2'/%3E%3C/svg%3E") center / contain no-repeat; mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2'/%3E%3C/svg%3E") center / contain no-repeat; }
+.wp-block-buttons { gap: 0.75rem; }
+
+/* ======================================================================= 4. Sections and grounds */
+.js-section { position: relative; isolation: isolate; overflow: clip; margin-top: 0 !important; margin-bottom: 0 !important; padding-top: var(--wp--preset--spacing--70) !important; padding-bottom: var(--wp--preset--spacing--70) !important; }
+.js-section.is-tight { padding-top: var(--wp--preset--spacing--60) !important; padding-bottom: var(--wp--preset--spacing--60) !important; }
+.js-section > * { max-width: var(--js-wide) !important; margin-left: auto !important; margin-right: auto !important; }
+.js-section.is-narrow > * { max-width: 880px !important; }
+.js-section > * + * { margin-top: var(--wp--preset--spacing--40); }
+.js-section > h2 + .js-lede, .js-section > h2 + p { margin-top: 1.1rem !important; }
+.js-section > :is(.js-cards, .js-steps, .js-checks, .js-areas, .js-photo-grid, .js-chips, .js-faq, .wp-block-columns, .wp-block-shortcode, .jsp) { margin-top: var(--wp--preset--spacing--50) !important; }
+.js-section h2 { max-width: 20em; }
+
+.js-section.is-dark { background: var(--js-ink); color: var(--js-bone); }
+.js-section.is-dark::before { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none; background:
+	radial-gradient(55% 60% at 92% 0%, rgba(212, 178, 102, 0.16), transparent 70%),
+	radial-gradient(50% 70% at 0% 100%, rgba(28, 51, 40, 0.62), transparent 72%),
+	linear-gradient(180deg, #11100F 0%, #0B0A09 100%); }
+.js-section.is-light { background: var(--js-limestone); color: var(--js-ink); }
+.js-section.is-light::before { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none; background:
+	radial-gradient(45% 55% at 100% 0%, rgba(212, 178, 102, 0.14), transparent 70%),
+	radial-gradient(40% 60% at 0% 100%, rgba(28, 51, 40, 0.06), transparent 70%); }
+.js-section.is-stone { background: var(--js-stone); color: var(--js-ink); }
+.js-section.is-stone::before { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none; background:
+	radial-gradient(50% 60% at 0% 0%, rgba(212, 178, 102, 0.16), transparent 70%),
+	radial-gradient(45% 55% at 100% 100%, rgba(28, 51, 40, 0.1), transparent 70%); }
+/* A brass hairline where a light section meets a dark one. */
+.js-section.is-dark + .js-section:not(.is-dark)::after, .js-section:not(.is-dark) + .js-section.is-dark::after { content: ""; position: absolute; top: 0; left: 0; right: 0; height: 1px; background: var(--js-rule-grad); opacity: 0.7; }
+
+.is-dark h1, .is-dark h2, .is-dark h3, .is-dark h4 { color: var(--js-bone); }
+.is-dark p, .is-dark li, .is-dark .js-lede { color: var(--js-mist); }
+.is-dark a:where(:not(.wp-element-button):not(.js-card):not(.jsp-chip):not(.jsp-card__link):not(.js-photo-link)) { color: var(--js-bone); text-decoration-color: rgba(212, 178, 102, 0.7); }
+.is-dark a:where(:not(.wp-element-button):not(.js-card)):hover { text-decoration-color: var(--js-brass); }
+.js-lede { font-size: var(--wp--preset--font-size--large); line-height: 1.6; max-width: 40em; color: var(--js-slate); }
+.js-muted { color: var(--js-slate); }
+.is-dark .js-muted { color: var(--js-mist); }
+.js-gold-text, mark.js-gold-text { background: none !important; -webkit-text-fill-color: currentColor; color: var(--js-brass-deep) !important; }
+.is-dark .js-gold-text, .is-dark mark.js-gold-text, .js-page-head .js-gold-text { color: var(--js-brass) !important; }
+.wp-block-heading.is-small { font-size: 1.5rem; margin-bottom: 0.4rem; }
+
+/* ======================================================================= 5. Hero */
+.js-hero { min-height: min(920px, 100svh); display: flex; flex-direction: column; justify-content: center; padding-top: calc(var(--js-header-h) + var(--wp--preset--spacing--60)) !important; padding-bottom: var(--wp--preset--spacing--60) !important; }
+.js-hero::after { content: ""; position: absolute; z-index: -1; width: 64vmax; height: 64vmax; right: -18vmax; top: -26vmax; border-radius: 50%; pointer-events: none; background: radial-gradient(closest-side, rgba(231, 207, 139, 0.2), rgba(201, 154, 82, 0.08) 48%, transparent 72%); }
+.js-hero > .wp-block-columns { gap: clamp(2rem, 5vw, 5rem) !important; align-items: center !important; width: 100%; }
+.js-hero .wp-block-column { align-self: center !important; min-width: 0; }
+.js-hero h1 { font-size: var(--wp--preset--font-size--display); max-width: 13.5em; margin: 0 0 1.5rem; }
+.js-hero .js-lede { color: rgba(242, 238, 231, 0.78); max-width: 34em; }
+.js-hero .wp-block-buttons { margin-top: 2rem; }
+.js-hero .js-crumbs { margin-bottom: 1.75rem; }
+
+/* Hero photograph from the owner's projects (added by the core plugin). */
+.js-hero-media { position: absolute; inset: 0; z-index: -2; overflow: hidden; margin: 0 !important; max-width: none !important; }
+.js-hero-media img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.js-hero-media::after { content: ""; position: absolute; inset: 0; background:
+	linear-gradient(90deg, rgba(11, 10, 9, 0.94) 0%, rgba(11, 10, 9, 0.78) 38%, rgba(11, 10, 9, 0.35) 72%, rgba(11, 10, 9, 0.5) 100%),
+	linear-gradient(180deg, rgba(11, 10, 9, 0.55) 0%, transparent 30%, transparent 70%, rgba(11, 10, 9, 0.75) 100%); }
+.js-hero.has-media::before { opacity: 0.35; }
+@media (max-width: 781px) { .js-hero-media::after { background: linear-gradient(180deg, rgba(11, 10, 9, 0.7) 0%, rgba(11, 10, 9, 0.86) 45%, rgba(11, 10, 9, 0.95) 100%); } }
+
+/* Facts strip: glass over the hero. */
+.js-facts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); margin-top: 2.5rem; padding: 0.25rem; border-radius: var(--js-radius); }
+.js-facts > div { padding: 1rem 1.2rem; }
+.js-facts > div + div { border-left: 1px solid var(--js-line-dark); }
+.js-facts strong { display: block; font-family: var(--wp--preset--font-family--jost); font-weight: 450; font-size: 1.125rem; letter-spacing: -0.005em; color: var(--js-bone); }
+.js-facts span { display: block; font-size: 0.875rem; color: var(--js-mist); margin-top: 0.15rem; }
+
+/* ======================================================================= 6. Glass */
+.js-glass { background: linear-gradient(150deg, rgba(242, 238, 231, 0.08), rgba(242, 238, 231, 0.025)); border: 1px solid rgba(242, 238, 231, 0.12); -webkit-backdrop-filter: blur(18px) saturate(150%); backdrop-filter: blur(18px) saturate(150%); border-radius: var(--js-radius); box-shadow: inset 0 1px 0 rgba(242, 238, 231, 0.08), var(--js-shadow-dark); }
+.is-light .js-glass, .is-stone .js-glass, .js-glass.is-light { background: linear-gradient(150deg, rgba(255, 255, 255, 0.8), rgba(255, 255, 255, 0.52)); border-color: rgba(255, 255, 255, 0.9); box-shadow: inset 0 1px 0 #fff, var(--js-shadow); }
+
+/* ======================================================================= 7. Services index (linked cards) */
+.js-cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(18rem, 100%), 1fr)); gap: 1rem; }
+.js-cards:has(> a.js-card) { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 clamp(2rem, 5vw, 4.5rem); border-top: 1px solid var(--js-line); }
+.is-dark .js-cards:has(> a.js-card) { border-top-color: var(--js-line-dark); }
+a.js-card {
+	--mx: 50%; --my: 50%;
+	position: relative; display: grid !important; grid-template-columns: 44px minmax(0, 1fr) 24px; grid-template-rows: auto auto; column-gap: 1.25rem; row-gap: 0.25rem; align-items: center;
+	padding: 1.5rem 0.25rem !important; min-height: 0 !important; color: inherit !important; text-decoration: none !important;
+	background: none !important; border: 0 !important; border-bottom: 1px solid var(--js-line) !important; border-radius: 0 !important; box-shadow: none !important;
+	-webkit-backdrop-filter: none !important; backdrop-filter: none !important; overflow: visible !important;
+}
+.is-dark a.js-card { border-bottom-color: var(--js-line-dark) !important; }
+a.js-card::before { content: ""; position: absolute; inset: 0 -1rem; border-radius: 12px; opacity: 0; pointer-events: none; background: radial-gradient(320px circle at var(--mx) var(--my), rgba(212, 178, 102, 0.16), transparent 60%); transition: opacity 200ms var(--js-ease); }
+a.js-card .js-card-icon { grid-row: 1 / span 2; align-self: start; margin-top: 0.15rem; }
+a.js-card h3 { grid-column: 2; margin: 0 !important; font-size: clamp(1.25rem, 1.7vw, 1.5rem) !important; font-weight: 420; letter-spacing: -0.01em; line-height: 1.2; transition: transform 200ms var(--js-ease); }
+a.js-card p { grid-column: 2; margin: 0 !important; font-size: 0.9375rem; line-height: 1.55; color: var(--js-slate); }
+.is-dark a.js-card p { color: var(--js-mist); }
+a.js-card .js-card-more { grid-column: 3; grid-row: 1 / span 2; font-size: 0 !important; padding: 0 !important; margin: 0 !important; width: 24px; height: 24px; color: var(--js-brass-deep); }
+.is-dark a.js-card .js-card-more { color: var(--js-brass); }
+a.js-card .js-card-more::after { content: ""; display: block; width: 24px; height: 24px; background: currentColor; -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12h14M13 6l6 6-6 6'/%3E%3C/svg%3E") center / contain no-repeat; mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12h14M13 6l6 6-6 6'/%3E%3C/svg%3E") center / contain no-repeat; transition: transform 150ms var(--js-ease); }
+@media (hover: hover) and (pointer: fine) {
+	a.js-card:hover::before { opacity: 1; }
+	a.js-card:hover h3 { transform: translateX(3px); }
+	a.js-card:hover .js-card-more::after { transform: translateX(3px); }
+}
+a.js-card:active h3 { transform: translateX(1px); }
+a.js-card:focus-visible { outline-offset: -2px; border-radius: 8px; }
+@media (max-width: 781px) { .js-cards:has(> a.js-card) { grid-template-columns: 1fr; } }
+
+/* Icons: one consistent stroke, brass on a soft tile. */
+.js-card-icon { width: 44px; height: 44px; display: grid; place-items: center; border-radius: 12px; color: var(--js-brass-deep); background: linear-gradient(150deg, rgba(212, 178, 102, 0.22), rgba(212, 178, 102, 0.06)); border: 1px solid rgba(212, 178, 102, 0.38); }
+.is-dark .js-card-icon { color: var(--js-brass-hi); background: linear-gradient(150deg, rgba(212, 178, 102, 0.2), rgba(212, 178, 102, 0.04)); border-color: rgba(212, 178, 102, 0.32); }
+.js-card-icon svg { width: 22px; height: 22px; }
+
+/* Plain cards (reasons, notes): open blocks on a brass rule, not boxes. */
+.js-cards.is-three { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(1.5rem, 4vw, 3.5rem); }
+div.js-card { display: flex; flex-direction: column; gap: 0.75rem; padding: 1.75rem 0 0 !important; background: none !important; border: 0 !important; border-top: 1px solid transparent !important; border-image: var(--js-brass-grad) 1 !important; border-radius: 0 !important; box-shadow: none !important; -webkit-backdrop-filter: none !important; backdrop-filter: none !important; }
+div.js-card h3 { margin: 0.5rem 0 0 !important; font-size: 1.5rem !important; }
+div.js-card p { margin: 0 !important; color: var(--js-slate); font-size: 0.9875rem; }
+.is-dark div.js-card p { color: var(--js-mist); }
+@media (max-width: 900px) { .js-cards.is-three { grid-template-columns: 1fr; } }
+
+/* ======================================================================= 8. Process steps (a real sequence, so numbered) */
+.js-steps { list-style: none; padding: 0; margin: 0; counter-reset: step; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 0 clamp(1rem, 2.4vw, 2rem); position: relative; }
+.js-steps::before { content: ""; position: absolute; left: 0; right: 0; top: 1.35rem; height: 1px; background: var(--js-line-dark); }
+.js-steps li { counter-increment: step; position: relative; padding: 3.25rem 0 0 !important; background: none !important; border: 0 !important; box-shadow: none !important; -webkit-backdrop-filter: none !important; backdrop-filter: none !important; border-radius: 0 !important; }
+.js-steps li::before { content: counter(step, decimal-leading-zero); position: absolute; top: 0; left: 0; display: grid; place-items: center; width: 2.75rem; height: 2.75rem; border-radius: 50%; font: 500 0.875rem/1 var(--wp--preset--font-family--inter); font-variant-numeric: tabular-nums; color: var(--js-brass-hi); background: var(--js-ink); border: 1px solid rgba(212, 178, 102, 0.55); box-shadow: 0 0 0 6px var(--js-ink); }
+.js-steps li::after { content: ""; position: absolute; left: 2.75rem; right: -1rem; top: 1.35rem; height: 1px; background: var(--js-brass-grad); transform-origin: left; }
+.js-steps li:last-child::after { display: none; }
+.js-steps strong { display: block; margin-top: 1.25rem; font-family: var(--wp--preset--font-family--jost); font-weight: 450; font-size: 1.3rem; line-height: 1.2; color: var(--js-bone); }
+.js-steps span { display: block; margin-top: 0.5rem; color: var(--js-mist); font-size: 0.9375rem; line-height: 1.6; }
+.is-light .js-steps li::before, .is-stone .js-steps li::before { background: var(--js-limestone); box-shadow: 0 0 0 6px var(--js-limestone); color: var(--js-brass-deep); }
+.is-light .js-steps::before, .is-stone .js-steps::before { background: var(--js-line); }
+.is-light .js-steps strong, .is-stone .js-steps strong { color: var(--js-ink); }
+.is-light .js-steps span, .is-stone .js-steps span { color: var(--js-slate); }
+@media (max-width: 900px) {
+	.js-steps { grid-template-columns: 1fr; gap: 0; }
+	.js-steps::before { left: 1.35rem; right: auto; top: 0; bottom: 0; width: 1px; height: auto; }
+	.js-steps li { padding: 0 0 2rem 4.25rem !important; }
+	.js-steps li::after { display: none; }
+	.js-steps strong { margin-top: 0.55rem; }
+}
+
+/* ======================================================================= 9. Lists, chips, areas */
+.js-checks { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(17rem, 100%), 1fr)); gap: 0 clamp(1.5rem, 4vw, 3rem); }
+.js-checks li { position: relative; padding: 1.1rem 0 1.1rem 2.25rem; border-bottom: 1px solid var(--js-line); }
+.is-dark .js-checks li { border-color: var(--js-line-dark); }
+.js-checks li::before { content: ""; position: absolute; left: 0; top: 1.3rem; width: 1.3rem; height: 1.3rem; border-radius: 50%; background: var(--js-brass-grad); opacity: 0.9; }
+.js-checks li::after { content: ""; position: absolute; left: 0.43rem; top: 1.62rem; width: 0.42rem; height: 0.22rem; border-left: 1.6px solid var(--js-ink); border-bottom: 1.6px solid var(--js-ink); transform: rotate(-45deg); }
+.js-checks strong { display: block; font-family: var(--wp--preset--font-family--jost); font-weight: 450; font-size: 1.125rem; line-height: 1.3; }
+.js-checks span { display: block; margin-top: 0.2rem; font-size: 0.9375rem; color: var(--js-slate); }
+.is-dark .js-checks span { color: var(--js-mist); }
+
+.js-chips { display: flex; flex-wrap: wrap; gap: 0.6rem; list-style: none; padding: 0; margin: 0; }
+.js-chips a, .js-chips span { display: inline-flex; align-items: center; min-height: 44px; padding: 0 1.15rem; border-radius: 999px; font-size: 0.9375rem; font-weight: 500; text-decoration: none !important; color: var(--js-ink) !important; background: rgba(255, 255, 255, 0.62); border: 1px solid rgba(13, 12, 11, 0.12); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); transition: background-color 150ms var(--js-ease), border-color 150ms var(--js-ease), transform 120ms var(--js-ease); }
+.is-dark .js-chips a, .is-dark .js-chips span { color: var(--js-bone) !important; background: rgba(242, 238, 231, 0.06); border-color: var(--js-line-dark); }
+.js-chips a:active { transform: scale(0.97); }
+@media (hover: hover) and (pointer: fine) { .js-chips a:hover { border-color: var(--js-brass); transform: translateY(-1px); } }
+
+.js-areas { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(15rem, 100%), 1fr)); gap: clamp(1.5rem, 3vw, 2.5rem); }
+.js-areas > * { padding: 1.5rem 0 0 !important; background: none !important; border: 0 !important; border-top: 1px solid var(--js-line) !important; border-radius: 0 !important; box-shadow: none !important; -webkit-backdrop-filter: none !important; backdrop-filter: none !important; }
+.is-dark .js-areas > * { border-top-color: rgba(212, 178, 102, 0.35) !important; }
+.js-areas h3 { font-size: 1.375rem; margin: 0.4rem 0 0.5rem; }
+.js-areas p { margin: 0; color: var(--js-slate); font-size: 0.9375rem; }
+.is-dark .js-areas p { color: var(--js-mist); }
+.js-areas a { text-decoration-color: rgba(212, 178, 102, 0.6); }
+
+/* ======================================================================= 10. Photographs */
+.js-photo-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(0.75rem, 1.8vw, 1.5rem); }
+.js-photo-grid > :first-child:nth-last-child(n+4) { grid-column: span 2; grid-row: span 2; }
+.js-photo-slot { position: relative; display: block; margin: 0 !important; min-height: 320px; border-radius: var(--js-radius); overflow: hidden; isolation: isolate; }
+.js-photo-slot.is-tall { min-height: clamp(420px, 52vw, 640px); }
+.js-photo-grid .js-photo-slot { min-height: clamp(240px, 26vw, 380px); }
+.js-photo-slot.has-photo { background: #23211E; box-shadow: var(--js-shadow); }
+.js-photo-slot.has-photo .js-photo-link { position: absolute; inset: 0; display: block; }
+.js-photo-slot.has-photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform 400ms var(--js-ease); }
+@media (hover: hover) and (pointer: fine) { .js-photo-slot.has-photo .js-photo-link:hover img { transform: scale(1.03); transition-duration: 600ms; } }
+.js-photo-link:focus-visible { outline: 2px solid var(--js-brass); outline-offset: -4px; }
+/* No project photo yet: a quiet brand panel, no placeholder words for visitors. */
+.js-photo-slot.is-empty { background:
+	radial-gradient(70% 60% at 82% 12%, rgba(212, 178, 102, 0.22), transparent 70%),
+	radial-gradient(70% 80% at 8% 100%, rgba(28, 51, 40, 0.8), transparent 70%),
+	linear-gradient(160deg, #1E1C19, #0E0D0C); border: 1px solid rgba(212, 178, 102, 0.14); }
+.js-photo-slot.is-empty::before { content: ""; position: absolute; inset: 18px; border-radius: calc(var(--js-radius) - 6px); border: 1px solid rgba(212, 178, 102, 0.16); pointer-events: none; }
+.js-photo-slot.is-empty::after { content: ""; position: absolute; left: 50%; top: 50%; width: min(38%, 150px); aspect-ratio: 1; transform: translate(-50%, -50%); opacity: 0.35; background: url("../images/leaf.png") center / contain no-repeat; }
+.is-light .js-photo-slot.is-empty, .is-stone .js-photo-slot.is-empty { background:
+	radial-gradient(70% 60% at 82% 12%, rgba(212, 178, 102, 0.28), transparent 70%),
+	radial-gradient(70% 80% at 8% 100%, rgba(28, 51, 40, 0.14), transparent 70%),
+	linear-gradient(160deg, #E6DFD2, #D6CDBD); border-color: rgba(126, 94, 34, 0.14); }
+.is-light .js-photo-slot.is-empty::before, .is-stone .js-photo-slot.is-empty::before { border-color: rgba(126, 94, 34, 0.18); }
+.js-slot-hint { position: absolute; left: 1rem; bottom: 1rem; z-index: 2; display: inline-flex; align-items: center; min-height: 36px; padding: 0 0.9rem; border-radius: 999px; font-size: 0.75rem; font-weight: 600; color: var(--js-ink) !important; background: #FFF1B8; border: 1px dashed #8A6A1E; text-decoration: none !important; }
+@media (max-width: 781px) {
+	.js-photo-grid { grid-template-columns: 1fr 1fr; }
+	.js-photo-grid > :first-child:nth-last-child(n+4) { grid-column: 1 / -1; grid-row: auto; }
+	.js-photo-slot, .js-photo-slot.is-tall { min-height: 260px; }
+	.js-photo-grid .js-photo-slot { min-height: 180px; }
+}
+@media (max-width: 520px) { .js-photo-grid { grid-template-columns: 1fr; } }
+
+/* Gallery section on the Projects page. */
+.js-gallery-section { padding-top: var(--wp--preset--spacing--60) !important; }
+
+/* ======================================================================= 11. FAQ */
+.js-faq { max-width: 880px !important; }
+/* A section built round an FAQ: heading on the left, questions on the right, same outer edges as every section. */
+@media (min-width: 900px) {
+	.js-section:has(> .js-faq) { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); column-gap: clamp(2.5rem, 6vw, 6rem); align-content: start; padding-left: max(var(--wp--style--root--padding-left, 1.25rem), calc((100% - var(--js-wide)) / 2)) !important; padding-right: max(var(--wp--style--root--padding-right, 1.25rem), calc((100% - var(--js-wide)) / 2)) !important; }
+	.js-section:has(> .js-faq) > * { grid-column: 1; max-width: none !important; margin-left: 0 !important; margin-right: 0 !important; }
+	.js-section:has(> .js-faq) > .js-faq { grid-column: 2; grid-row: 1 / span 20; margin-top: 0 !important; max-width: none !important; }
+	.js-section:has(> .js-faq) > h2 { margin-top: 0 !important; position: sticky; top: calc(var(--js-header-h) + 2rem); align-self: start; }
+}
+.wp-block-details { border-bottom: 1px solid var(--js-line); padding: 0 !important; margin: 0 !important; }
+.wp-block-details:first-child { border-top: 1px solid var(--js-line); }
+.is-dark .wp-block-details { border-color: var(--js-line-dark); }
+.wp-block-details summary { display: flex; justify-content: space-between; align-items: center; gap: 1.5rem; min-height: 72px; padding: 1rem 0; cursor: pointer; list-style: none; font-family: var(--wp--preset--font-family--jost); font-weight: 420; font-size: clamp(1.125rem, 1.6vw, 1.3125rem); letter-spacing: -0.005em; line-height: 1.3; transition: color 150ms var(--js-ease); }
+.wp-block-details summary::-webkit-details-marker { display: none; }
+.wp-block-details summary::after { content: ""; flex: none; width: 36px; height: 36px; border-radius: 50%; border: 1px solid rgba(126, 94, 34, 0.45); background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%237E5E22' stroke-width='1.6' stroke-linecap='round'%3E%3Cpath d='M12 6v12M6 12h12'/%3E%3C/svg%3E") center / 16px no-repeat; transition: transform 200ms var(--js-ease), background-color 200ms var(--js-ease); }
+.is-dark .wp-block-details summary::after { border-color: rgba(212, 178, 102, 0.45); background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23D4B266' stroke-width='1.6' stroke-linecap='round'%3E%3Cpath d='M12 6v12M6 12h12'/%3E%3C/svg%3E"); }
+.wp-block-details[open] summary::after { transform: rotate(45deg); background-color: rgba(212, 178, 102, 0.14); }
+@media (hover: hover) and (pointer: fine) { .wp-block-details summary:hover { color: var(--js-brass-deep); } .is-dark .wp-block-details summary:hover { color: var(--js-brass-hi); } }
+.wp-block-details > :not(summary) { margin: 0 0 1.5rem !important; max-width: 62ch; color: var(--js-slate); }
+.is-dark .wp-block-details > :not(summary) { color: var(--js-mist); }
+@media (prefers-reduced-motion: no-preference) { .wp-block-details[open] > :not(summary) { animation: js-rise-sm 260ms var(--js-ease) both; } }
+
+/* ======================================================================= 12. Page head and breadcrumbs */
+.js-page-head { position: relative; isolation: isolate; overflow: clip; padding-top: calc(var(--js-header-h) + var(--wp--preset--spacing--60)) !important; padding-bottom: var(--wp--preset--spacing--50) !important; background: var(--js-ink) !important; }
+.js-page-head::before { content: ""; position: absolute; inset: 0; z-index: -1; background: radial-gradient(60% 90% at 92% 0%, rgba(212, 178, 102, 0.18), transparent 70%), radial-gradient(50% 90% at 0% 100%, rgba(28, 51, 40, 0.6), transparent 70%); }
+.js-page-head h1 { color: var(--js-bone); }
+.js-crumbs { font-size: 0.875rem; color: var(--js-mist); margin: 0 0 1.25rem; }
+.js-crumbs ol { list-style: none; display: flex; flex-wrap: wrap; align-items: center; gap: 0.4rem; padding: 0; margin: 0; }
+.js-crumbs li { display: inline-flex; align-items: center; gap: 0.4rem; }
+.js-crumbs li + li::before { content: ""; width: 14px; height: 1px; background: rgba(212, 178, 102, 0.7); }
+.js-crumbs a { color: var(--js-mist) !important; text-decoration: none !important; display: inline-flex; align-items: center; min-height: 32px; transition: color 150ms var(--js-ease); }
+.js-crumbs a:hover { color: var(--js-bone) !important; }
+.js-crumbs [aria-current] { color: rgba(242, 238, 231, 0.6); }
+:where(.is-light, .is-stone) .js-crumbs, :where(.is-light, .is-stone) .js-crumbs a { color: var(--js-slate) !important; }
+
+/* ======================================================================= 13. Estimate form */
+.js-form-card { padding: clamp(1.4rem, 3vw, 2.4rem) !important; }
+.js-hero-form { color: var(--js-ink); position: relative; }
+.js-hero-form.js-glass { background: linear-gradient(160deg, rgba(250, 248, 244, 0.97), rgba(243, 239, 232, 0.93)) !important; border: 1px solid rgba(255, 255, 255, 0.75) !important; border-radius: var(--js-radius-lg) !important; box-shadow: 0 50px 100px -40px rgba(0, 0, 0, 0.9), 0 0 0 1px rgba(212, 178, 102, 0.28), inset 0 1px 0 #fff !important; }
+.js-hero-form h2.is-small { color: var(--js-ink) !important; margin: 0 0 0.35rem; font-size: 1.625rem; font-weight: 420; }
+.js-hero-form .js-form-intro, .js-form-intro { margin: 0 0 1.25rem; font-size: 0.9375rem; color: var(--js-slate) !important; }
+.js-form { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem 1rem; }
+.js-form .js-field { display: flex; flex-direction: column; gap: 0.4rem; min-width: 0; }
+.js-form .js-field.is-wide { grid-column: 1 / -1; }
+.js-form label { font-size: 0.875rem; font-weight: 600; color: var(--js-ink); }
+.js-form label .js-optional { font-weight: 400; color: var(--js-slate); }
+.js-form input:not([type="file"]):not([type="hidden"]), .js-form select, .js-form textarea {
+	width: 100%; box-sizing: border-box; min-height: 52px; padding: 0.8rem 1rem; font-size: 1rem; color: var(--js-ink);
+	background: rgba(255, 255, 255, 0.92); border: 1px solid rgba(13, 12, 11, 0.18); border-radius: 12px; box-shadow: inset 0 1px 2px rgba(13, 12, 11, 0.04);
+	transition: border-color 140ms var(--js-ease), box-shadow 140ms var(--js-ease), background-color 140ms var(--js-ease);
+	-webkit-appearance: none; appearance: none;
+}
+.js-form select { padding-right: 2.75rem; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23514C45' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 0.9rem center; background-size: 18px; cursor: pointer; }
+.js-form textarea { min-height: 120px; resize: vertical; }
+.js-form input[type="file"] { padding: 0.75rem; border: 1px dashed rgba(13, 12, 11, 0.28); border-radius: 12px; background: rgba(255, 255, 255, 0.6); font-size: 0.9375rem; color: var(--js-slate); min-height: 52px; width: 100%; box-sizing: border-box; }
+.js-form input[type="file"]::file-selector-button { margin-right: 0.85rem; padding: 0.55rem 1rem; border-radius: 999px; border: 1px solid rgba(13, 12, 11, 0.2); background: #fff; font: 600 0.875rem/1 var(--wp--preset--font-family--inter); color: var(--js-ink); cursor: pointer; }
+.js-form ::placeholder { color: #6B655C; }
+.js-form input:hover:not(:focus), .js-form select:hover:not(:focus), .js-form textarea:hover:not(:focus) { border-color: rgba(13, 12, 11, 0.32); }
+.js-form input:focus, .js-form select:focus, .js-form textarea:focus { outline: none; border-color: var(--js-brass-deep); background: #fff; box-shadow: 0 0 0 3px rgba(212, 178, 102, 0.32); }
+.js-form [aria-invalid="true"] { border-color: #A12A1A !important; box-shadow: 0 0 0 3px rgba(161, 42, 26, 0.12) !important; }
+.js-field-error { margin: 0; font-size: 0.8125rem; font-weight: 500; color: #A12A1A; display: flex; gap: 0.35rem; align-items: flex-start; }
+.js-field-error::before { content: ""; flex: none; width: 14px; height: 14px; margin-top: 0.15rem; background: currentColor; -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round'%3E%3Ccircle cx='12' cy='12' r='9'/%3E%3Cpath d='M12 7.5v5.5M12 16.5v.01'/%3E%3C/svg%3E") center / contain no-repeat; mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round'%3E%3Ccircle cx='12' cy='12' r='9'/%3E%3Cpath d='M12 7.5v5.5M12 16.5v.01'/%3E%3C/svg%3E") center / contain no-repeat; }
+.js-form .js-hp { position: absolute !important; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+.js-form button[type="submit"] {
+	grid-column: 1 / -1; display: inline-flex; align-items: center; justify-content: center; gap: 0.6rem; width: 100%; min-height: 56px; padding: 0.95rem 1.9rem;
+	border: 0; border-radius: 999px; cursor: pointer; font-weight: 600; font-size: 1.0625rem; color: var(--js-ink);
+	background: var(--js-brass-grad); background-size: 140% 100%; background-position: 0 0;
+	box-shadow: 0 14px 30px -14px rgba(201, 154, 82, 0.9), inset 0 1px 0 rgba(255, 255, 255, 0.35);
+	transition: transform 120ms var(--js-ease), box-shadow 150ms var(--js-ease), background-position 600ms var(--js-ease), opacity 150ms var(--js-ease);
+}
+@media (hover: hover) and (pointer: fine) { .js-form button[type="submit"]:hover { transform: translateY(-1px); background-position: 100% 0; } }
+.js-form button[type="submit"]:active { transform: translateY(1px) scale(0.985); transition-duration: 90ms; }
+.js-form button[type="submit"][aria-busy="true"] { opacity: 0.75; cursor: progress; }
+.js-form button[type="submit"][aria-busy="true"]::before { content: ""; width: 16px; height: 16px; border-radius: 50%; border: 2px solid rgba(13, 12, 11, 0.25); border-top-color: var(--js-ink); animation: js-spin 700ms linear infinite; }
+@keyframes js-spin { to { transform: rotate(360deg); } }
+.js-form .js-form-note { grid-column: 1 / -1; margin: 0; font-size: 0.8125rem; line-height: 1.55; color: var(--js-slate); }
+.js-form .js-form-note a { color: inherit; }
+.js-form .js-more { grid-column: 1 / -1; border-top: 1px solid var(--js-line); padding-top: 0.5rem; }
+.js-form .js-more summary { display: flex; align-items: center; gap: 0.6rem; min-height: 44px; cursor: pointer; list-style: none; font-size: 0.9375rem; font-weight: 600; color: var(--js-brass-deep); }
+.js-form .js-more summary::-webkit-details-marker { display: none; }
+.js-form .js-more summary::before { content: ""; width: 22px; height: 22px; flex: none; border-radius: 50%; border: 1px solid currentColor; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%237E5E22' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='M12 7v10M7 12h10'/%3E%3C/svg%3E") center / 12px no-repeat; transition: transform 200ms var(--js-ease); }
+.js-form .js-more[open] summary::before { transform: rotate(45deg); }
+.js-form .js-more-fields { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; padding: 0.5rem 0 0.5rem; }
+@media (prefers-reduced-motion: no-preference) { .js-form .js-more[open] .js-more-fields { animation: js-rise-sm 220ms var(--js-ease) both; } }
+.js-form-status { display: flex; gap: 0.75rem; align-items: flex-start; padding: 1rem 1.2rem; margin: 0 0 1.25rem; border-radius: 12px; background: rgba(28, 51, 40, 0.08); border: 1px solid rgba(28, 51, 40, 0.25); color: var(--js-ink); font-size: 0.9375rem; }
+.js-form-status.is-error { background: rgba(161, 42, 26, 0.06); border-color: rgba(161, 42, 26, 0.35); }
+.js-form-status a { color: inherit; font-weight: 600; }
+@media (max-width: 600px) { .js-form, .js-form .js-more-fields { grid-template-columns: 1fr; } }
+
+/* ======================================================================= 14. Footer */
+.js-footer { position: relative; isolation: isolate; overflow: clip; border-top: 1px solid rgba(212, 178, 102, 0.18); background: var(--js-ink) !important; }
+.js-footer::before { content: ""; position: absolute; inset: 0; z-index: -1; background: radial-gradient(50% 70% at 100% 0%, rgba(212, 178, 102, 0.1), transparent 70%), radial-gradient(45% 70% at 0% 100%, rgba(28, 51, 40, 0.5), transparent 70%); }
+.js-footer .wp-block-site-logo img { width: 190px !important; }
+.js-footer p { color: var(--js-mist); }
+.js-footer .js-footer-heading { font-family: var(--wp--preset--font-family--inter); font-size: 0.75rem !important; font-weight: 600; letter-spacing: 0.24em; text-transform: uppercase; color: var(--js-brass) !important; margin: 0 0 1rem !important; }
+.js-footer .js-footer-list { line-height: 1; font-size: 0.9375rem; display: flex; flex-direction: column; gap: 0.15rem; }
+.js-footer .js-footer-list br { display: none; }
+.js-footer .js-footer-list a, .js-footer .js-footer-list > span { display: inline-flex; align-items: center; min-height: 36px; }
+.js-footer a { color: rgba(242, 238, 231, 0.86) !important; text-decoration: none !important; transition: color 150ms var(--js-ease); }
+.js-footer a:hover { color: var(--js-brass-hi) !important; }
+.js-footer .js-footer-rule { border: 0 !important; height: 1px !important; background: var(--js-rule-grad) !important; opacity: 0.6; margin-top: var(--wp--preset--spacing--50) !important; }
+.js-footer .js-footer-legal a { display: inline-flex; align-items: center; min-height: 36px; }
+.js-footer-columns { gap: clamp(1.5rem, 4vw, 3rem) !important; }
+.js-footer .js-footer-lang { display: inline-flex; align-items: center; gap: 0.5rem; margin-top: 1rem !important; padding: 0.45rem 0.9rem; border-radius: 999px; font-size: 0.8125rem; color: var(--js-bone) !important; background: rgba(242, 238, 231, 0.06); border: 1px solid var(--js-line-dark); width: fit-content; }
+@media (max-width: 781px) {
+	.js-footer-columns { flex-wrap: wrap !important; } .js-footer-columns > .wp-block-column { flex-basis: 100% !important; }
+	/* Touch targets: every footer link at least 44px tall on phones. */
+	.js-footer .js-footer-list { gap: 0; }
+	.js-footer .js-footer-list a, .js-footer .js-footer-list > span, .js-footer .js-footer-legal a { min-height: 44px; }
+}
+
+/* ======================================================================= 15. Phone call bar (glass) */
+.js-callbar { display: none; }
+@media (max-width: 781px) {
+	.js-callbar { display: grid; grid-template-columns: 1fr 1fr; position: fixed; left: max(0.6rem, env(safe-area-inset-left)); right: max(0.6rem, env(safe-area-inset-right)); bottom: calc(0.6rem + env(safe-area-inset-bottom)); z-index: 60; padding: 0.4rem; gap: 0.4rem; border-radius: 999px; background: rgba(13, 12, 11, 0.74); border: 1px solid rgba(242, 238, 231, 0.12); -webkit-backdrop-filter: blur(18px) saturate(160%); backdrop-filter: blur(18px) saturate(160%); box-shadow: 0 20px 40px -16px rgba(0, 0, 0, 0.6); transition: transform 240ms var(--js-ease), opacity 240ms var(--js-ease); }
+	.js-callbar.is-hidden { transform: translateY(140%); opacity: 0; pointer-events: none; }
+	.js-callbar a { display: flex; align-items: center; justify-content: center; gap: 0.45rem; min-height: 48px; border-radius: 999px; font-weight: 600; font-size: 0.9375rem; text-decoration: none; transition: transform 90ms var(--js-ease); }
+	.js-callbar a:active { transform: scale(0.97); }
+	.js-callbar__call { color: var(--js-bone); }
+	.js-callbar__quote { background: var(--js-brass-grad); color: var(--js-ink); }
+	.js-footer { padding-bottom: calc(var(--wp--preset--spacing--50) + 88px) !important; }
+	html.jsp-lb-open .js-callbar { display: none; }
+}
+
+/* ======================================================================= 16. Single project */
+.js-project-hero { min-height: min(86svh, 860px) !important; padding-top: calc(var(--js-header-h) + var(--wp--preset--spacing--60)) !important; padding-bottom: var(--wp--preset--spacing--60) !important; align-items: flex-end !important; }
+.js-project-hero .wp-block-cover__inner-container { max-width: var(--js-wide) !important; width: 100%; margin: 0 auto; }
+.js-project-hero .wp-block-cover__inner-container > * { margin-left: 0 !important; margin-right: 0 !important; max-width: none; }
+.js-project-hero .wp-block-cover__inner-container > h1 { max-width: 14em; margin-top: 0.75rem !important; }
+.js-project-hero h1 { color: var(--js-bone); max-width: 14em; margin: 0; }
+.js-project-hero .wp-block-cover__background { background: linear-gradient(180deg, rgba(11, 10, 9, 0.55) 0%, rgba(11, 10, 9, 0.2) 35%, rgba(11, 10, 9, 0.85) 100%) !important; opacity: 1 !important; }
+.js-project-hero:not(:has(.wp-block-cover__image-background)) { background: var(--js-ink); }
+.js-project-hero:not(:has(.wp-block-cover__image-background)) .wp-block-cover__background { background: radial-gradient(60% 80% at 90% 0%, rgba(212, 178, 102, 0.2), transparent 70%), radial-gradient(50% 80% at 0% 100%, rgba(28, 51, 40, 0.6), transparent 70%) !important; }
+.js-project-story { padding-top: var(--wp--preset--spacing--60) !important; padding-bottom: var(--wp--preset--spacing--40) !important; }
+.js-project-story > * { max-width: 720px; }
+.js-project-story p { font-size: var(--wp--preset--font-size--large); line-height: 1.65; color: var(--js-ink); }
+.js-project-photos { padding-top: var(--wp--preset--spacing--40) !important; }
+.js-project-ba:has(.jsp-ba) { padding-top: 0 !important; }
+.js-project-ba:not(:has(.jsp-ba)) { display: none; }
+.js-more-projects:not(:has(.jsp-card)) { display: none; }
+
+/* ======================================================================= 17. 404 */
+.js-404 { min-height: 70svh; display: flex; flex-direction: column; justify-content: center; }
+
+/* ======================================================================= 18. Motion: hero entrance, scroll reveals */
+@media (prefers-reduced-motion: no-preference) {
+	/* Hero headline: lines rise out of their masks once (site.js splits the words). */
+	.js-motion .js-line { display: inline-block; overflow: hidden; vertical-align: top; padding-bottom: 0.08em; margin-bottom: -0.08em; }
+	.js-motion .js-line > span { display: inline-block; transform: translateY(105%); transition: transform 700ms var(--js-ease-enter); transition-delay: var(--d, 0ms); }
+	.js-motion .is-entered .js-line > span { transform: none; }
+	.js-motion [data-enter-after] { opacity: 0; transform: translateY(12px); transition: opacity 520ms var(--js-ease-enter), transform 520ms var(--js-ease-enter); transition-delay: var(--d, 0ms); }
+	.js-motion .is-entered [data-enter-after], .js-motion [data-enter-after].is-entered { opacity: 1; transform: none; }
+	.js-motion .js-hero-form[data-enter-panel] { opacity: 0; transform: translateY(18px) scale(0.985); transition: opacity 800ms var(--js-ease-enter) 260ms, transform 900ms var(--js-ease-enter) 260ms; }
+	.js-motion .js-hero-form[data-enter-panel].is-entered { opacity: 1; transform: none; }
+	.js-motion .js-hero-media img { transform: scale(1.06); transition: transform 1600ms var(--js-ease-enter); }
+	.js-motion .js-hero.is-entered .js-hero-media img { transform: none; }
+
+	/* Section headings rise once as they come into view. */
+	.js-motion [data-reveal] { opacity: 0; transform: translateY(18px); transition: opacity 700ms var(--js-ease-enter), transform 800ms var(--js-ease-enter); }
+	.js-motion [data-reveal].is-in { opacity: 1; transform: none; }
+
+	/* Photographs: a curtain opens and the picture settles. */
+	.js-motion [data-reveal-img] { clip-path: inset(10% 0 10% 0 round var(--js-radius)); transition: clip-path 1000ms var(--js-ease-io); }
+	.js-motion [data-reveal-img] img { transform: scale(1.08); transition: transform 1400ms var(--js-ease-enter), opacity 400ms var(--js-ease); }
+	.js-motion [data-reveal-img].is-in { clip-path: inset(0 0 0 0 round var(--js-radius)); }
+	.js-motion [data-reveal-img].is-in img { transform: none; }
+	.js-motion .jsp-card__link:hover [data-reveal-img].is-in img, .js-motion .js-photo-link.is-in:hover img, .js-motion .jsp-gallery__link.is-in:hover img { transform: scale(1.03); }
+
+	/* Process line draws across, step by step. */
+	.js-motion .js-steps li::after { transform: scaleX(0); transition: transform 900ms var(--js-ease-io); transition-delay: calc(var(--i, 0) * 140ms + 200ms); }
+	.js-motion .js-steps.is-in li::after { transform: scaleX(1); }
+}
+@media (prefers-reduced-motion: reduce) {
+	*, *::before, *::after { animation-duration: 1ms !important; animation-iteration-count: 1 !important; transition-duration: 1ms !important; scroll-behavior: auto !important; }
+}
+
+/* ======================================================================= 19. Print */
+@media print {
+	.js-site-header, .js-callbar, .js-footer, .js-hero-form, .jsp-filters { display: none !important; }
+	.js-section, .js-page-head { padding: 1.5rem 0 !important; background: #fff !important; color: #000 !important; }
+	.js-section::before, .js-section::after { display: none !important; }
+	[data-reveal], [data-reveal-img], [data-enter-after] { opacity: 1 !important; transform: none !important; clip-path: none !important; }
+}
