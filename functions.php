@@ -9,7 +9,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'JIMENEZ_THEME_VERSION', '1.0.2' );
+define( 'JIMENEZ_THEME_VERSION', '1.0.3' );
 
 require_once get_template_directory() . '/inc-updates.php';
 
