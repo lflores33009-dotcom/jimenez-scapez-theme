@@ -9,7 +9,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'JIMENEZ_THEME_VERSION', '1.0.3' );
+define( 'JIMENEZ_THEME_VERSION', '1.0.4' );
 
 require_once get_template_directory() . '/inc-updates.php';
 
@@ -44,11 +44,12 @@ function jimenez_theme_business() {
  * Glass call and estimate bar on phones. Hides while the footer is on screen.
  */
 add_action( 'wp_footer', function () {
-	$b = jimenez_theme_business();
+	$b  = jimenez_theme_business();
+	$es = is_page( 'es' );
 	?>
-	<nav class="js-callbar" aria-label="Quick contact">
-		<a class="js-callbar__call js-call" href="tel:<?php echo esc_attr( $b['phone_e164'] ); ?>"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg>Call <?php echo esc_html( $b['phone'] ); ?></a>
-		<a class="js-callbar__quote" href="<?php echo esc_url( home_url( '/contact/#estimate' ) ); ?>">Free estimate</a>
+	<nav class="js-callbar" aria-label="<?php echo $es ? 'Contacto rápido' : 'Quick contact'; ?>">
+		<a class="js-callbar__call js-call" href="tel:<?php echo esc_attr( $b['phone_e164'] ); ?>"<?php if ( $es ) { echo ' aria-label="Llamar al ' . esc_attr( $b['phone'] ) . '"'; } ?>><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg><?php echo $es ? '' : 'Call '; ?><?php echo esc_html( $b['phone'] ); ?></a>
+		<a class="js-callbar__quote" href="<?php echo esc_url( $es ? get_permalink() . '#estimate' : home_url( '/contact/#estimate' ) ); ?>"><?php echo $es ? 'Presupuesto gratis' : 'Free estimate'; ?></a>
 	</nav>
 	<?php
 } );

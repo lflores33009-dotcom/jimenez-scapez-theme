@@ -234,13 +234,42 @@
 		} );
 	} );
 
-	/* ---------- Lead events for GA4 or Tag Manager ---------- */
+	/* ---------- Lead events for GA4 or Tag Manager ----------
+	   Site Kit loads plain gtag.js, which ignores {event: ...} objects in dataLayer, so send through gtag() when it exists.
+	   Without gtag (a Tag Manager container instead), push the object for a GTM trigger. */
 	window.dataLayer = window.dataLayer || [];
 	var push = function ( event, data ) {
-		var payload = { event: event, page_path: location.pathname };
+		var payload = { page_path: location.pathname };
 		for ( var k in data ) { payload[ k ] = data[ k ]; }
-		window.dataLayer.push( payload );
+		if ( typeof window.gtag === 'function' ) {
+			window.gtag( 'event', event, payload );
+		} else {
+			payload.event = event;
+			window.dataLayer.push( payload );
+		}
 	};
+
+	/* ---------- First visit source, sent with the estimate form so each lead says where it came from ---------- */
+	var source = '';
+	try {
+		source = localStorage.getItem( 'js_first_source' ) || '';
+		if ( ! source ) {
+			var q = new URLSearchParams( location.search );
+			var ref = document.referrer ? new URL( document.referrer ).hostname : '';
+			if ( q.get( 'utm_source' ) ) {
+				source = q.get( 'utm_source' ) + ( q.get( 'utm_medium' ) ? ' / ' + q.get( 'utm_medium' ) : '' ) + ( q.get( 'utm_campaign' ) ? ' / ' + q.get( 'utm_campaign' ) : '' );
+			} else if ( q.get( 'gclid' ) ) {
+				source = 'google / cpc';
+			} else if ( ref && ref !== location.hostname ) {
+				source = ref;
+			} else {
+				source = 'direct';
+			}
+			source = source.slice( 0, 100 ) + ' (landed on ' + location.pathname + ')';
+			localStorage.setItem( 'js_first_source', source );
+		}
+	} catch ( err ) { /* storage blocked: the lead still goes through without a source */ }
+	document.querySelectorAll( '.js-form input[name="source"]' ).forEach( function ( input ) { input.value = source; } );
 	document.addEventListener( 'click', function ( e ) {
 		var link = e.target.closest( 'a[href^="tel:"]' );
 		if ( link ) { push( 'phone_click', { link_location: link.closest( 'header, footer, .js-callbar' ) ? 'chrome' : 'content' } ); }
@@ -256,5 +285,5 @@
 			push( 'form_submit', { form_id: 'estimate', service: service ? service.value : '' } );
 		} );
 	}
-	if ( /[?&]estimate=sent/.test( location.search ) ) { push( 'generate_lead', { form_id: 'estimate' } ); }
+	if ( /[?&]estimate=sent/.test( location.search ) ) { push( 'generate_lead', { form_id: 'estimate', language: doc.lang && doc.lang.indexOf( 'es' ) === 0 ? 'es' : 'en' } ); }
 } )();
