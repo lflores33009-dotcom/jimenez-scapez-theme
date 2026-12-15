@@ -9,7 +9,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'JIMENEZ_THEME_VERSION', '1.1.0' );
+define( 'JIMENEZ_THEME_VERSION', '1.1.1' );
 
 require_once get_template_directory() . '/inc-updates.php';
 require_once get_template_directory() . '/inc-scenes.php';
@@ -100,3 +100,38 @@ add_action( 'init', function () {
 		}
 	}
 }, 20 );
+
+/**
+ * One-time footer reset (1.1.1). A footer saved earlier in Appearance > Editor is stored in the database
+ * and overrides this theme's parts/footer.html, so newer links (Gloucester County, Washington Township,
+ * Retaining walls, Paver driveways) never showed. If the saved copy is missing those links, it goes to
+ * the trash (Appearance > Editor > Patterns can bring it back) and the theme's footer, which lists every
+ * page the old copy had and more, takes over. A footer saved after this update is left alone.
+ *
+ * @return string[] What changed.
+ */
+function jimenez_theme_reset_stale_footer() {
+	if ( version_compare( (string) get_option( 'jimenez_theme_footer_level', '0' ), '1.1.1', '>=' ) ) {
+		return array();
+	}
+	$changed = array();
+	$parts   = get_posts( array(
+		'post_type'      => 'wp_template_part',
+		'post_status'    => 'publish',
+		'name'           => 'footer',
+		'posts_per_page' => 5,
+		'no_found_rows'  => true,
+		'tax_query'      => array( // phpcs:ignore WordPress.DB.SlowDBQuery
+			array( 'taxonomy' => 'wp_theme', 'field' => 'name', 'terms' => get_stylesheet() ),
+		),
+	) );
+	foreach ( $parts as $part ) {
+		if ( false === strpos( $part->post_content, '/services/retaining-walls/' ) && false === strpos( $part->post_content, '/service-areas/washington-township/' ) ) {
+			wp_trash_post( $part->ID );
+			$changed[] = 'footer: old saved copy moved to trash (#' . $part->ID . ')';
+		}
+	}
+	update_option( 'jimenez_theme_footer_level', '1.1.1', false );
+	return $changed;
+}
+add_action( 'admin_init', 'jimenez_theme_reset_stale_footer' );

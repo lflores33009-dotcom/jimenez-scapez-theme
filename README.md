@@ -18,3 +18,8 @@ Third-party library in `lib/plugin-update-checker`: Plugin Update Checker by Jan
 - Landscape lighting gets the sunset section under a black hero. Every other page has a plain black hero.
 - To change which pages get the animations, edit `jimenez_theme_paver_slugs()` in `inc-scenes.php`.
 - The sunset scene is a 3D render and says so on the page.
+
+## 1.1.1: full footer
+- Footer lists all 14 services, every town and county page, the Blog and About.
+- A footer saved earlier in the Site Editor hides theme updates. On the first admin page load, 1.1.1 moves that old copy to the trash (Appearance > Editor can restore it) only if it lacks the new links.
+- Tables in posts get borders and scroll sideways on phones.

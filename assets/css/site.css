@@ -543,3 +543,14 @@ div.js-card p { margin: 0 !important; color: var(--js-slate); font-size: 0.9875r
 	.js-section::before, .js-section::after { display: none !important; }
 	[data-reveal], [data-reveal-img], [data-enter-after] { opacity: 1 !important; transform: none !important; clip-path: none !important; }
 }
+
+/* Tables in posts (comparison tables): quiet borders, and compact on phones so four columns stay readable. */
+.wp-block-table { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+.wp-block-table table { border-collapse: collapse; width: 100%; line-height: 1.45; }
+.wp-block-table th, .wp-block-table td { border: 1px solid rgba(35, 33, 30, 0.16); padding: 0.6em 0.75em; vertical-align: top; text-align: left; }
+.wp-block-table thead th { border-bottom: 2px solid var(--js-brass, #B08D4A); font-weight: 600; }
+.wp-block-table tbody td:first-child { font-weight: 600; }
+@media (max-width: 600px) {
+	.wp-block-table table { font-size: 0.875rem; min-width: 520px; }
+	.wp-block-table th, .wp-block-table td { padding: 0.5em; }
+}
