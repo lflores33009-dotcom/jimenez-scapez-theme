@@ -10,3 +10,11 @@ WordPress checks the `main` branch of this repository. When the `Version:` line 
 2. Commit and push to `main`. No tag is needed.
 
 Third-party library in `lib/plugin-update-checker`: Plugin Update Checker by Janis Elsts, MIT license.
+
+## 1.1.0: Stone look
+
+- Limestone and stone grounds across the site; the dark bands in the middle of pages are now light stone panels. Heroes stay black. Headings use Manrope.
+- Paver pages (home, hardscaping, outdoor living, paver driveways, pool decking, retaining walls, water and fire features, and the town pages for paver patios, outdoor living and pool decks) lay 12 x 32 inch pavers behind the hero and show the "Lit after dark" sunset section before the closing estimate band.
+- Landscape lighting gets the sunset section under a black hero. Every other page has a plain black hero.
+- To change which pages get the animations, edit `jimenez_theme_paver_slugs()` in `inc-scenes.php`.
+- The sunset scene is a 3D render and says so on the page.

@@ -1,0 +1,102 @@
+/* Jimenez Scapez 1.1.0: the Stone look.
+   Limestone grounds and stone panels, black heroes, gold pill buttons, Manrope headings over Inter.
+   Paver pages lay pavers behind the hero (assets/js/pavers.js) and light a patio at sunset further down.
+   Loaded after site.css; only overrides and the two animated scenes live here. */
+
+/* ======================================================================= 0. Tokens */
+:root {
+	--js-limestone: #EFE9DE;
+	--js-stone: #E6DFD1;
+	--js-panel: #F7F3EC;
+	--js-slate: #5D574B;
+	--js-line: rgba(27, 26, 22, 0.14);
+	--js-stone-line: #D3C9B7;
+	--js-gold: #A7802C;
+	--js-night: #0B0A08;
+}
+body { background: var(--js-limestone); }
+html { scrollbar-color: #8E8778 var(--js-limestone); }
+
+/* ======================================================================= 1. Light grounds: flat stone, no glows */
+.js-section.is-light { background: var(--js-limestone); }
+.js-section.is-stone { background: var(--js-stone); }
+.js-section.is-panel { background: var(--js-panel); border-block: 1px solid var(--js-stone-line); }
+.js-section.is-panel + .js-section.is-panel { border-top: 0; }
+.js-section.is-light::before, .js-section.is-stone::before { display: none; }
+.js-section.is-light + .js-section.is-light { padding-top: var(--wp--preset--spacing--40) !important; }
+.is-panel .js-steps li::before { background: var(--js-panel); box-shadow: 0 0 0 6px var(--js-panel); }
+.is-panel .js-glass { background: #fff; }
+
+/* Headings: Manrope, tight. */
+.js-section h2 { letter-spacing: -0.025em; }
+.js-section h3, div.js-card h3 { letter-spacing: -0.015em; }
+
+/* ======================================================================= 2. Heroes: black, or pavers being laid */
+.js-hero.is-black, .js-hero.has-pavers, .js-page-head { background: var(--js-night) !important; }
+.js-hero.is-black::before, .js-hero.is-black::after,
+.js-hero.has-pavers::before, .js-hero.has-pavers::after,
+.js-page-head::before { display: none; }
+.js-hero h1 { font-size: clamp(2.5rem, 5.4vw, 4.75rem); letter-spacing: -0.035em; line-height: 1.04; max-width: 12.5em; }
+.js-hero .js-lede { color: #DDD6C6; }
+.js-page-head h1 { letter-spacing: -0.03em; }
+
+/* The patio: a canvas laid flat in perspective, pavers dropping in from the front. */
+.js-pv { position: absolute; inset: 0; z-index: -1; overflow: hidden; pointer-events: none; }
+.js-pv__plane { position: absolute; inset: 0; perspective: 900px; perspective-origin: 50% 0%; }
+.js-pv__canvas { position: absolute; left: 50%; bottom: -8%; width: 190%; height: 170%; transform: translateX(-50%) rotateX(58deg); transform-origin: 50% 100%; }
+.js-pv__haze { position: absolute; inset: 0; background:
+	linear-gradient(180deg, var(--js-night) 0%, rgba(11, 10, 8, 0.88) 18%, rgba(11, 10, 8, 0.3) 50%, rgba(11, 10, 8, 0.12) 70%, rgba(11, 10, 8, 0.6) 100%),
+	linear-gradient(90deg, rgba(11, 10, 8, 0.88) 0%, rgba(11, 10, 8, 0.45) 42%, rgba(11, 10, 8, 0.05) 72%); }
+.js-pv__gleam { position: absolute; inset: -20%; opacity: 0; transform: translateX(-60%); background: linear-gradient(110deg, transparent 40%, rgba(255, 236, 190, 0.12) 50%, transparent 60%); }
+.js-pv.is-built .js-pv__gleam { opacity: 1; animation: js-gleam 7s ease-in-out infinite; }
+@keyframes js-gleam { 0% { transform: translateX(-60%); } 60%, 100% { transform: translateX(60%); } }
+/* Phones and tablets: the hero stacks text over the form, so the patio fills the first screen and fades to black under it. */
+@media (max-width: 781px) {
+	.js-pv { bottom: auto; height: min(100%, 100svh); }
+	.js-pv__haze { background:
+		linear-gradient(180deg, var(--js-night) 0%, rgba(11, 10, 8, 0.9) 18%, rgba(11, 10, 8, 0.72) 45%, rgba(11, 10, 8, 0.6) 75%, var(--js-night) 100%); }
+	.js-hero.has-pavers .js-lede { text-shadow: 0 1px 12px rgba(0, 0, 0, 0.6); }
+}
+
+/* Facts strip in the hero: one per row on phones, so no word breaks. */
+.js-facts strong { font-weight: 550; letter-spacing: -0.01em; }
+@media (max-width: 560px) {
+	.js-facts { grid-template-columns: minmax(0, 1fr); }
+	.js-facts > div + div { border-left: 0; border-top: 1px solid var(--js-line-dark); }
+	.js-facts > div { padding: 0.85rem 1.1rem; }
+}
+
+/* The main hero button catches the light once in a while. */
+.js-hero .wp-block-button:not(.is-style-outline) > .wp-block-button__link { overflow: hidden; }
+.js-hero .wp-block-button:not(.is-style-outline) > .wp-block-button__link::after { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(100deg, transparent 30%, rgba(255, 255, 255, 0.55) 50%, transparent 70%); transform: translateX(-120%); animation: js-shine 3.6s ease-in-out 2.4s infinite; pointer-events: none; }
+@keyframes js-shine { 0% { transform: translateX(-120%); } 40%, 100% { transform: translateX(120%); } }
+
+/* ======================================================================= 3. Lit after dark: Blender frames scrubbed by scroll */
+.js-lit { position: relative; height: 240vh; background: #05070B; color: #F4F0E7; }
+.js-lit__stick { position: sticky; top: 0; height: 100svh; overflow: hidden; background: #05070B var(--js-lit-poster) center 60% / cover no-repeat; }
+.js-lit.is-live .js-lit__stick { background-image: none; }
+.js-lit__seq { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.js-lit__scrim { position: absolute; inset: 0 0 auto 0; height: 55%; pointer-events: none; background: linear-gradient(rgba(4, 6, 10, 0.74), rgba(4, 6, 10, 0.4) 55%, rgba(4, 6, 10, 0)); }
+.js-lit__copy { position: absolute; left: 0; right: 0; top: calc(var(--js-header-h) + 5vh); z-index: 3; padding-inline: clamp(1.25rem, 5vw, 3.5rem); }
+.js-lit__wrap { max-width: var(--js-wide); margin: 0 auto; }
+.js-lit h2 { color: #F4F0E7; max-width: 12ch; margin: 0; font-size: var(--wp--preset--font-size--xx-large); letter-spacing: -0.025em; text-shadow: 0 2px 24px rgba(0, 0, 0, 0.35); }
+.js-lit__copy p { color: #E4DDCD; max-width: 30em; margin: 0.9rem 0 0; font-size: 1.125rem; text-shadow: 0 1px 14px rgba(0, 0, 0, 0.45); }
+.js-lit__copy .js-lit__note { margin-top: 0.75rem; font-size: 0.8125rem; color: #B9B2A3; }
+.js-lit__turn { display: none; }
+@media (orientation: portrait) and (max-width: 760px) {
+	.js-lit__stick { background-size: 100% auto; background-position: center 64%; }
+	.js-lit__turn { display: flex; align-items: center; justify-content: center; gap: 8px; position: absolute; left: 0; right: 0; top: calc(64% + 28.2vw + 22px); margin: 0; color: #B9B2A3; font-size: 0.875rem; z-index: 3; }
+	.js-lit__turn svg { width: 18px; height: 18px; flex: none; }
+	.js-lit__copy p { font-size: 1rem; }
+}
+
+/* ======================================================================= 4. Reduced motion: finished patio, night scene, no sweeps */
+@media (prefers-reduced-motion: reduce) {
+	.js-pv.is-built .js-pv__gleam, .js-hero .wp-block-button__link::after { animation: none; opacity: 0; }
+	.js-lit { height: auto; }
+	.js-lit__stick { position: relative; }
+}
+
+/* The scene layers sit outside the section's content width. */
+.js-section > .js-pv { max-width: none !important; margin: 0 !important; }
+.js-lit.alignfull { max-width: none !important; margin-block: 0 !important; }

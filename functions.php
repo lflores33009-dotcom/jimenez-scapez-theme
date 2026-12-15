@@ -9,21 +9,23 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'JIMENEZ_THEME_VERSION', '1.0.5' );
+define( 'JIMENEZ_THEME_VERSION', '1.1.0' );
 
 require_once get_template_directory() . '/inc-updates.php';
+require_once get_template_directory() . '/inc-scenes.php';
 
 add_action( 'after_setup_theme', function () {
 	add_theme_support( 'wp-block-styles' );
 	add_theme_support( 'editor-styles' );
 	add_theme_support( 'responsive-embeds' );
-	add_editor_style( 'assets/css/site.css' );
+	add_editor_style( array( 'assets/css/site.css', 'assets/css/stone.css' ) );
 	add_post_type_support( 'page', 'excerpt' );
 } );
 
 add_action( 'wp_enqueue_scripts', function () {
 	$dir = get_template_directory_uri();
 	wp_enqueue_style( 'jimenez-site', $dir . '/assets/css/site.css', array(), JIMENEZ_THEME_VERSION );
+	wp_enqueue_style( 'jimenez-stone', $dir . '/assets/css/stone.css', array( 'jimenez-site' ), JIMENEZ_THEME_VERSION );
 	wp_enqueue_script( 'jimenez-site', $dir . '/assets/js/site.js', array(), JIMENEZ_THEME_VERSION, array( 'strategy' => 'defer', 'in_footer' => true ) );
 } );
 
@@ -67,7 +69,7 @@ add_action( 'wp_head', function () {
  */
 add_action( 'wp_head', function () {
 	$dir = get_template_directory_uri() . '/assets/fonts/';
-	foreach ( array( 'jost-latin-wght-normal.woff2', 'inter-latin-400-normal.woff2' ) as $font ) {
+	foreach ( array( 'manrope-latin-wght-normal.woff2', 'inter-latin-400-normal.woff2' ) as $font ) {
 		printf( '<link rel="preload" href="%s" as="font" type="font/woff2" crossorigin>' . "\n", esc_url( $dir . $font ) );
 	}
 	echo '<meta name="theme-color" content="#0D0C0B">' . "\n";
