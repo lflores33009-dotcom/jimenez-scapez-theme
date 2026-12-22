@@ -27,7 +27,10 @@ Third-party library in `lib/plugin-update-checker`: Plugin Update Checker by Jan
 ## 1.1.2: estimate buttons (`inc-cta.php`)
 - On a page with its own form, every estimate button goes to that form (12 service pages and the Cost guide sent people to the home page).
 - Phones get a gold estimate button at the top of the page, above Call. Buttons are full width there and 17px text everywhere.
-- Service pages name the job on the page buttons: "Get my free patio estimate". Edit the words in `jimenez_theme_cta_nouns()`.
 - The email address in the footer stays on one line on wide screens.
 - The phone bar hides while the form or another estimate button is on screen.
 - Analytics gets an `estimate_click` event with the button's words and place.
+
+## 1.1.3: closing buttons and footer counties
+- The gold phone button at the top of a page copies the words of that page's last estimate button (set by plugin 1.3.2, editable on the page), with "Free site visit and written quote. No obligation." under it.
+- Footer: Salem County and Burlington County are links on their own lines.

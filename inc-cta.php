@@ -10,27 +10,6 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-/**
- * What each service page's estimate buttons name. Service page slug => a short word (10 letters at most, so the
- * button stays on one line on a small phone). A page not listed keeps "Get my free estimate".
- */
-function jimenez_theme_cta_nouns() {
-	return array(
-		'hardscaping'              => 'patio',
-		'retaining-walls'          => 'wall',
-		'paver-driveways'          => 'driveway',
-		'pool-decking'             => 'pool deck',
-		'decks'                    => 'deck',
-		'landscape-design'         => 'design',
-		'landscaping'              => 'yard',
-		'landscape-lighting'       => 'lighting',
-		'water-and-fire-features'  => 'fire pit',
-		'sod-aeration-overseeding' => 'lawn',
-		'sprinkler-installation'   => 'sprinkler',
-		'snow-removal'             => 'snow',
-	);
-}
-
 /* After shortcodes (11), so the form is already on the page. */
 add_filter( 'the_content', function ( $content ) {
 	if ( is_admin() || ! is_page() || ! in_the_loop() || false === strpos( $content, 'id="estimate"' ) ) {
@@ -42,19 +21,20 @@ add_filter( 'the_content', function ( $content ) {
 	$content = preg_replace( '#href="(?:' . $home . ')?/(?:contact/)?\#estimate"#', 'href="#estimate"', $content );
 
 	// Phones: the form sits below the hero text there, so the hero gets a gold button above "Call".
+	// It says the same thing as the button in the page's closing section, so there is one place to edit the words.
 	$call = '<div class="wp-block-button is-style-outline js-call';
 	$at   = strpos( $content, $call );
 	$form = strpos( $content, 'js-hero-form' );
 	if ( false !== $at && false !== $form && $at < $form ) {
-		$label   = is_page( 'es' ) ? 'Pedir mi presupuesto gratis' : 'Get my free estimate';
-		$content = substr_replace( $content, '<div class="wp-block-button js-hero-quote"><a class="wp-block-button__link wp-element-button" href="#estimate">' . $label . '</a></div>' . "\n", $at, 0 );
-	}
-
-	// Service pages name the job on the page's buttons. The form's title already names it.
-	$page  = get_post();
-	$nouns = jimenez_theme_cta_nouns();
-	if ( $page && $page->post_parent && 'services' === get_post_field( 'post_name', $page->post_parent ) && isset( $nouns[ $page->post_name ] ) ) {
-		$content = preg_replace( '#>\s*Get my free estimate\s*</a>#', '>Get my free ' . esc_html( $nouns[ $page->post_name ] ) . ' estimate</a>', $content );
+		$es    = is_page( 'es' );
+		$label = $es ? 'Pedir mi presupuesto gratis' : 'Get my free estimate';
+		if ( preg_match_all( '#href="\#estimate">([^<]+)</a>#', $content, $found ) ) {
+			$label = trim( end( $found[1] ) );
+		}
+		$note    = $es ? 'Visita y presupuesto por escrito gratis, sin compromiso.' : ( is_page( 'snow-removal' ) ? 'Free written quote. No obligation.' : 'Free site visit and written quote. No obligation.' );
+		$gold    = '<div class="wp-block-button js-hero-quote"><a class="wp-block-button__link wp-element-button" href="#estimate">' . $label . '</a></div>' . "\n";
+		$end     = strpos( $content, '</div>', $at ) + 6;
+		$content = substr( $content, 0, $at ) . $gold . substr( $content, $at, $end - $at ) . '<p class="js-hero-note">' . $note . '</p>' . substr( $content, $end );
 	}
 	return $content;
 }, 30 );
