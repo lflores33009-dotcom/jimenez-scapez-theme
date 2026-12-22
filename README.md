@@ -23,3 +23,11 @@ Third-party library in `lib/plugin-update-checker`: Plugin Update Checker by Jan
 - Footer lists all 14 services, every town and county page, the Blog and About.
 - A footer saved earlier in the Site Editor hides theme updates. On the first admin page load, 1.1.1 moves that old copy to the trash (Appearance > Editor can restore it) only if it lacks the new links.
 - Tables in posts get borders and scroll sideways on phones.
+
+## 1.1.2: estimate buttons (`inc-cta.php`)
+- On a page with its own form, every estimate button goes to that form (12 service pages and the Cost guide sent people to the home page).
+- Phones get a gold estimate button at the top of the page, above Call. Buttons are full width there and 17px text everywhere.
+- Service pages name the job on the page buttons: "Get my free patio estimate". Edit the words in `jimenez_theme_cta_nouns()`.
+- The email address in the footer stays on one line on wide screens.
+- The phone bar hides while the form or another estimate button is on screen.
+- Analytics gets an `estimate_click` event with the button's words and place.

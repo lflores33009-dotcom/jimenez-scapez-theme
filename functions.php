@@ -9,10 +9,11 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'JIMENEZ_THEME_VERSION', '1.1.1' );
+define( 'JIMENEZ_THEME_VERSION', '1.1.2' );
 
 require_once get_template_directory() . '/inc-updates.php';
 require_once get_template_directory() . '/inc-scenes.php';
+require_once get_template_directory() . '/inc-cta.php';
 
 add_action( 'after_setup_theme', function () {
 	add_theme_support( 'wp-block-styles' );

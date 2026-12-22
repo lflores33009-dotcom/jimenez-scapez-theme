@@ -33,13 +33,22 @@
 		document.querySelectorAll( '.js-callbar__quote, .js-header-quote a, .js-nav-cta a' ).forEach( function ( a ) { a.setAttribute( 'href', '#estimate' ); } );
 	}
 
-	/* ---------- Phone bar steps aside over the footer and while typing ---------- */
+	/* ---------- Phone bar steps aside for the footer, the form, the page's own estimate buttons, and while typing ---------- */
 	var callbar = document.querySelector( '.js-callbar' );
-	var footer = document.querySelector( '.js-footer' );
-	if ( callbar && footer && 'IntersectionObserver' in window ) {
-		new IntersectionObserver( function ( entries ) {
-			callbar.classList.toggle( 'is-hidden', entries[ 0 ].isIntersecting );
-		}, { rootMargin: '0px 0px -40% 0px' } ).observe( footer );
+	if ( callbar && 'IntersectionObserver' in window ) {
+		var showing = [];
+		var watch = function ( el, margin ) {
+			if ( ! el ) { return; }
+			new IntersectionObserver( function ( entries ) {
+				var on = entries[ entries.length - 1 ].isIntersecting;
+				showing = showing.filter( function ( x ) { return x !== el; } );
+				if ( on ) { showing.push( el ); }
+				callbar.classList.toggle( 'is-hidden', showing.length > 0 );
+			}, { rootMargin: margin } ).observe( el );
+		};
+		watch( document.querySelector( '.js-footer' ), '0px 0px -40% 0px' );
+		watch( document.querySelector( '.js-form' ), '-80px 0px -20% 0px' );
+		document.querySelectorAll( '.js-main .wp-block-buttons a[href*="#estimate"]' ).forEach( function ( a ) { watch( a, '-70px 0px -20px 0px' ); } );
 	}
 	if ( callbar ) {
 		document.addEventListener( 'focusin', function ( e ) { if ( e.target.matches( 'input, select, textarea' ) ) { callbar.classList.add( 'is-typing' ); callbar.style.display = 'none'; } } );
@@ -274,6 +283,8 @@
 		var link = e.target.closest( 'a[href^="tel:"]' );
 		if ( link ) { push( 'phone_click', { link_location: link.closest( 'header, footer, .js-callbar' ) ? 'chrome' : 'content' } ); }
 		if ( e.target.closest( 'a[href^="mailto:"]' ) ) { push( 'email_click', {} ); }
+		var quote = e.target.closest( 'a[href*="#estimate"]' );
+		if ( quote ) { push( 'estimate_click', { link_text: quote.textContent.trim(), link_location: quote.closest( '.js-callbar' ) ? 'phone bar' : quote.closest( 'header' ) ? 'header' : quote.closest( '.js-hero' ) ? 'top of page' : 'page' } ); }
 	} );
 	var leadForm = document.querySelector( '.js-form' );
 	if ( leadForm ) {
