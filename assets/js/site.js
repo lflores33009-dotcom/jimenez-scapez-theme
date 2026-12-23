@@ -155,7 +155,7 @@
 	var MAX_BYTES = 8 * 1024 * 1024;
 	var messages = {
 		name: 'Please enter your name.',
-		phone: 'Please enter a phone number with area code, so Vicente can call you back.',
+		phone: 'Please enter a phone number with area code, so we can call you back.',
 		service: 'Please choose the service you need.',
 		town: 'Please enter the town where the work is.',
 		email: 'That email address doesn\'t look right. Check it, or leave it empty.',

@@ -34,3 +34,6 @@ Third-party library in `lib/plugin-update-checker`: Plugin Update Checker by Jan
 ## 1.1.3: closing buttons and footer counties
 - The gold phone button at the top of a page copies the words of that page's last estimate button (set by plugin 1.3.2, editable on the page), with "Free site visit and written quote. No obligation." under it.
 - Footer: Salem County and Burlington County are links on their own lines.
+
+## 1.1.5
+- The footer, 404 page, project pages and form messages say "we".
