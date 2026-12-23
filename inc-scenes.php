@@ -105,13 +105,21 @@ function jimenez_theme_lit_section() {
 	$p    = $es ? 'Cocinas exteriores, fogatas, muros para sentarse e iluminación de bajo voltaje, hechos para las noches afuera. Siga bajando para ver la puesta del sol.' : 'Outdoor kitchens, fire pits, seating walls and low-voltage lighting, built for nights outside. Keep scrolling to watch the sun go down.';
 	$note = $es ? 'Imagen 3D hecha para mostrar la idea, no un trabajo terminado.' : 'A 3D render made to show the idea, not a finished job.';
 	$turn = $es ? 'Gire el teléfono para verlo más grande' : 'Turn your phone sideways to see it bigger';
+	// The home page names the towns people search from.
+	$home = ! $es && is_front_page();
+	if ( $home ) {
+		$h2 = 'Outdoor kitchens, fire pits and pergolas, lit after dark';
+	}
+	$body = $home
+		? 'We plan the patio, fire pit, pergola and lighting as one space. We take projects in <a href="/service-areas/swedesboro/">Woolwich and Swedesboro</a> and in <a href="/service-areas/mullica-hill/">Mullica Hill</a>. Keep scrolling to watch the sun go down.'
+		: esc_html( $p );
 	$alt  = $es ? 'Un patio moderno con fogata, muro para sentarse y un pabellón con cocina exterior, pasando de la tarde a la noche con las luces encendidas' : 'A modern patio with a fire pit inside an L-shaped seat wall and an outdoor kitchen pavilion, going from afternoon sun to night with the lights on';
-	return '<section class="js-lit alignfull" aria-labelledby="js-lit-title" data-frames="' . esc_url( $dir ) . '" style="--js-lit-poster:url(' . esc_url( $dir . 'f001.webp' ) . ')">'
+	return '<section class="js-lit alignfull' . ( $home ? ' is-long' : '' ) . '" aria-labelledby="js-lit-title" data-frames="' . esc_url( $dir ) . '" style="--js-lit-poster:url(' . esc_url( $dir . 'f001.webp' ) . ')">'
 		. '<div class="js-lit__stick">'
 		. '<canvas class="js-lit__seq" role="img" aria-label="' . esc_attr( $alt ) . '"></canvas>'
 		. '<div class="js-lit__scrim" aria-hidden="true"></div>'
 		. '<p class="js-lit__turn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="7" y="3" width="10" height="18" rx="2"/><path d="M3 14a9 9 0 0 0 6 6M21 10a9 9 0 0 0-6-6"/></svg>' . esc_html( $turn ) . '</p>'
-		. '<div class="js-lit__copy"><div class="js-lit__wrap"><h2 id="js-lit-title">' . esc_html( $h2 ) . '</h2><p>' . esc_html( $p ) . '</p><p class="js-lit__note">' . esc_html( $note ) . '</p></div></div>'
+		. '<div class="js-lit__copy"><div class="js-lit__wrap"><h2 id="js-lit-title">' . esc_html( $h2 ) . '</h2><p>' . $body . '</p><p class="js-lit__note">' . esc_html( $note ) . '</p></div></div>'
 		. '</div></section>';
 }
 
@@ -130,7 +138,14 @@ add_filter( 'render_block', function ( $html, $block ) {
 	$done   = true;
 	$starts = wp_list_pluck( $m[0], 1 );
 	$count  = count( $starts );
-	$at     = is_front_page() && $count > 5 ? 5 : $count - 1;
+	$at     = $count - 1;
+	$areas  = is_front_page() ? strpos( $html, 'class="js-areas"' ) : false;
+	if ( false !== $areas ) {
+		// Just before the service area band, however many sections come above it.
+		$at = count( array_filter( $starts, function ( $start ) use ( $areas ) {
+			return $start < $areas;
+		} ) ) - 1;
+	}
 	if ( $at < 1 ) {
 		return $html . jimenez_theme_lit_section();
 	}
