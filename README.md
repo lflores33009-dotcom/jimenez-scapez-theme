@@ -35,6 +35,10 @@ Third-party library in `lib/plugin-update-checker`: Plugin Update Checker by Jan
 - The gold phone button at the top of a page copies the words of that page's last estimate button (set by plugin 1.3.2, editable on the page), with "Free site visit and written quote. No obligation." under it.
 - Footer: Salem County and Burlington County are links on their own lines.
 
+## 1.1.7
+
+Footer links the new paver patios page.
+
 ## 1.1.6
 
 Home page night section names the services and towns and sits above the service area band. Smaller hero heading on short, narrow phones.
