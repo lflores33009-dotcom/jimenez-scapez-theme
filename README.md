@@ -34,3 +34,6 @@ Third-party library in `lib/plugin-update-checker`: Plugin Update Checker by Jan
 ## 1.1.3: closing buttons and footer counties
 - The gold phone button at the top of a page copies the words of that page's last estimate button (set by plugin 1.3.2, editable on the page), with "Free site visit and written quote. No obligation." under it.
 - Footer: Salem County and Burlington County are links on their own lines.
+
+## 1.1.4
+- Footer links to Tree removal, and shows the NJTC number once it is set in the core plugin.

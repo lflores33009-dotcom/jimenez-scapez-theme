@@ -9,7 +9,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'JIMENEZ_THEME_VERSION', '1.1.3' );
+define( 'JIMENEZ_THEME_VERSION', '1.1.4' );
 
 require_once get_template_directory() . '/inc-updates.php';
 require_once get_template_directory() . '/inc-scenes.php';
@@ -84,6 +84,9 @@ add_shortcode( 'jimenez_copyright', function () {
 	$text = sprintf( '© %1$s %2$s. Insured.', wp_date( 'Y' ), $b['name'] );
 	if ( ! empty( $b['hic'] ) ) {
 		$text .= ' NJ HIC #' . $b['hic'] . '.';
+	}
+	if ( ! empty( $b['njtc'] ) ) {
+		$text .= ' NJTC #' . $b['njtc'] . '.';
 	}
 	return esc_html( $text );
 } );
